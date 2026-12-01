@@ -1,13 +1,14 @@
-// One-Line Language Roast — make.fun entry.
-// Writes one original single-line entry to /output/entry.txt.
-import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
+// One line roasting a programming language.
+// JavaScript's party trick: two numbers go in, a string comes out,
+// and the whole room nods like that was the plan all along.
+import * as fs from "node:fs";
 
-const LINE =
-  `JavaScript: the only language where [] + [] is an empty string, [] + {} is an object, and somehow, either way, it's your fault.`;
+const roasts: Record<string, string> = {
+  JavaScript:
+    "JavaScript: the only language where two plus two can equal a string, and everybody just nods like that was always the plan.",
+};
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
-chmodSync("/output/entry.txt", 0o644);
-console.log(`Wrote ${LINE.length} chars to /output/entry.txt`);
-console.log(LINE);
-// Entry written: one line, UTF-8, inside the competition's character gate.
+const line = roasts["JavaScript"];
+fs.mkdirSync("/output", { recursive: true });
+fs.writeFileSync("/output/entry.txt", line, "utf8");
+console.log(line);
