@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 
 const LINE =
-  `JavaScript: the only language where [] + [] is an empty string, [] + {} is an object, and somehow both are your fault.`;
+  `JavaScript: the only language where [] + [] is an empty string, [] + {} is an object, and somehow, either way, it's your fault.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
